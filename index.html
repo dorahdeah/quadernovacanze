@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quaderno Estivo di Matematica</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:#FFF9F0;min-height:100vh;overflow-x:hidden}
+  :root{
+    --sun:#FFB800;--sky:#4FC3F7;--grass:#66BB6A;--coral:#FF7043;
+    --purple:#9C27B0;--navy:#1A237E;--white:#FFFFFF;--cream:#FFF9F0;
+    --card-r:18px;--shadow:0 4px 16px rgba(0,0,0,0.12)
+  }
+  .screen{display:none;min-height:100vh;padding:1rem}
+  .screen.active{display:block}
+
+  /* HOME */
+  #home{background:linear-gradient(180deg,#87CEEB 0%,#87CEEB 55%,#7CB87C 55%,#7CB87C 100%);padding:0}
+  .home-header{text-align:center;padding:2rem 1rem 1rem;position:relative}
+  .home-title{font-family:'Fredoka One',cursive;font-size:2.8rem;color:#1A237E;text-shadow:3px 3px 0 rgba(255,255,255,0.5);line-height:1.1}
+  .home-sub{font-size:1rem;color:#1A237E;font-weight:700;margin-top:0.3rem;opacity:0.8}
+  .sun{position:absolute;top:1rem;right:2rem;font-size:3.5rem;animation:spin 20s linear infinite}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .cloud{position:absolute;font-size:2rem;opacity:0.9}
+  .c1{top:1.5rem;left:1rem;animation:float 6s ease-in-out infinite}
+  .c2{top:3rem;left:35%;animation:float 8s ease-in-out infinite 2s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.5rem 1rem 2rem;max-width:600px;margin:0 auto}
+  .nav-btn{background:var(--white);border:none;border-radius:20px;padding:1.5rem 1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.15);transition:transform 0.15s,box-shadow 0.15s;text-align:center;position:relative;overflow:hidden}
+  .nav-btn:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,0.2)}
+  .nav-btn:active{transform:scale(0.97)}
+  .nav-btn .icon{font-size:3rem;display:block;margin-bottom:0.5rem}
+  .nav-btn .label{font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--navy)}
+  .nav-btn .sublabel{font-size:0.75rem;color:#666;margin-top:0.2rem}
+  .nav-btn.add{border-top:5px solid #4CAF50}
+  .nav-btn.sub{border-top:5px solid #F44336}
+  .nav-btn.mol{border-top:5px solid #FF9800}
+  .nav-btn.dop{border-top:5px solid #9C27B0}
+  .nav-btn.prb{border-top:5px solid #2196F3}
+  .nav-btn.esc{border-top:5px solid #FFB800;background:linear-gradient(135deg,#fff9e6,#fff)}
+
+  /* SCHEDE */
+  .scheda-wrap{max-width:700px;margin:0 auto;padding:1rem}
+  .scheda-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem}
+  .back-btn{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--navy);padding:0.3rem;border-radius:8px;transition:background 0.15s}
+  .back-btn:hover{background:rgba(0,0,0,0.07)}
+  .scheda-title{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--navy)}
+  .scheda-icon{font-size:1.8rem}
+  .exercise-box{background:var(--white);border-radius:var(--card-r);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .ex-label{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#999;margin-bottom:0.75rem}
+  .ex-number{font-family:'Fredoka One',cursive;font-size:2rem;color:#333;margin-bottom:1rem;line-height:1.3}
+  .ex-input{font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:700;width:100%;border:2.5px solid #E0E0E0;border-radius:10px;padding:0.5rem 1rem;outline:none;transition:border 0.2s;color:#222;background:var(--cream)}
+  .ex-input:focus{border-color:#4FC3F7}
+  .ex-input.correct{border-color:#4CAF50;background:#F1F8E9}
+  .ex-input.wrong{border-color:#F44336;background:#FFF3F0;animation:shake 0.3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .feedback{font-size:1rem;font-weight:700;margin-top:0.5rem;min-height:1.5rem}
+  .feedback.ok{color:#4CAF50}
+  .feedback.no{color:#F44336}
+  .btn-primary{background:var(--navy);color:white;border:none;border-radius:12px;padding:0.8rem 2rem;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;transition:background 0.15s,transform 0.1s;margin-top:0.5rem}
+  .btn-primary:hover{background:#283593}
+  .btn-primary:active{transform:scale(0.97)}
+  .btn-green{background:#4CAF50}
+  .btn-green:hover{background:#388E3C}
+  .btn-orange{background:#FF9800}
+  .btn-orange:hover{background:#F57C00}
+  .score-bar{background:#E8EAF6;border-radius:10px;height:12px;margin:1rem 0;overflow:hidden}
+  .score-fill{background:linear-gradient(90deg,#4FC3F7,#1A237E);height:100%;border-radius:10px;transition:width 0.5s}
+  .score-text{font-weight:700;color:var(--navy);font-size:0.95rem;text-align:right;margin-bottom:0.25rem}
+  .exercises-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .tab-bar{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
+  .tab-btn{background:var(--white);border:2px solid #E0E0E0;border-radius:20px;padding:0.4rem 1rem;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;color:#555;transition:all 0.15s}
+  .tab-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+  .section-note{background:#E3F2FD;border-radius:12px;padding:0.75rem 1rem;font-size:0.9rem;color:#1565C0;margin-bottom:1rem;font-weight:600}
+
+  /* MULTIPLO SCELTA */
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.75rem}
+  .choice-btn{background:var(--cream);border:2.5px solid #E0E0E0;border-radius:12px;padding:0.9rem;font-family:'Fredoka One',cursive;font-size:1.4rem;cursor:pointer;transition:all 0.15s;color:#333}
+  .choice-btn:hover{border-color:#4FC3F7;background:#E3F8FF}
+  .choice-btn.correct{background:#E8F5E9;border-color:#4CAF50;color:#2E7D32}
+  .choice-btn.wrong{background:#FFEBEE;border-color:#F44336;color:#C62828}
+
+  /* PROBLEMI */
+  .problem-card{background:var(--white);border-radius:var(--card-r);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .problem-text{font-size:1.1rem;color:#333;line-height:1.6;margin-bottom:1rem;padding:1rem;background:#FFFDE7;border-radius:10px;border-left:4px solid #FFB800;font-weight:600}
+  .problem-steps{display:flex;flex-direction:column;gap:0.5rem}
+  .step-label{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#9C27B0;margin-bottom:0.25rem}
+
+  /* ESCAPE ROOM */
+  #escape{background:linear-gradient(135deg,#1A237E 0%,#311B92 100%);color:white;min-height:100vh}
+  .esc-wrap{max-width:650px;margin:0 auto;padding:1rem}
+  .esc-back{background:none;border:none;color:rgba(255,255,255,0.7);font-size:1.5rem;cursor:pointer;margin-bottom:1rem;padding:0.3rem;border-radius:8px}
+  .esc-back:hover{color:white;background:rgba(255,255,255,0.1)}
+  .progress-dots{display:flex;gap:0.5rem;margin-bottom:1.5rem;justify-content:center}
+  .dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.25);transition:all 0.3s}
+  .dot.done{background:#FFB800}
+  .dot.current{background:white;box-shadow:0 0 8px white}
+  .esc-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:1.5rem;backdrop-filter:blur(10px)}
+  .esc-title{font-family:'Fredoka One',cursive;font-size:1.5rem;color:#FFB800;margin-bottom:0.5rem}
+  .esc-story{font-size:0.95rem;line-height:1.6;color:rgba(255,255,255,0.85);margin-bottom:1.25rem;padding:0.75rem;background:rgba(0,0,0,0.2);border-radius:10px}
+  .esc-question{font-family:'Fredoka One',cursive;font-size:1.4rem;color:white;margin-bottom:1rem;text-align:center}
+  .esc-choices{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+  .esc-choice{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:12px;padding:1rem;font-family:'Fredoka One',cursive;font-size:1.3rem;cursor:pointer;color:white;transition:all 0.15s;text-align:center}
+  .esc-choice:hover{background:rgba(255,255,255,0.25);border-color:white}
+  .esc-choice.correct{background:rgba(76,175,80,0.35);border-color:#A5D6A7;animation:pulse 0.4s}
+  .esc-choice.wrong{background:rgba(244,67,54,0.35);border-color:#EF9A9A}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .esc-input{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:12px;padding:0.7rem 1rem;font-family:'Fredoka One',cursive;font-size:1.5rem;color:white;width:100%;outline:none;text-align:center}
+  .esc-input::placeholder{color:rgba(255,255,255,0.4)}
+  .esc-input:focus{border-color:white;background:rgba(255,255,255,0.2)}
+  .esc-btn{background:#FFB800;color:#1A237E;border:none;border-radius:12px;padding:0.8rem 2rem;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;margin-top:1rem;transition:transform 0.1s,background 0.15s}
+  .esc-btn:hover{background:#FFC107}
+  .esc-btn:active{transform:scale(0.97)}
+  .esc-feedback{text-align:center;font-size:1rem;font-weight:700;margin-top:0.75rem;min-height:1.5rem}
+  .esc-feedback.ok{color:#A5D6A7}
+  .esc-feedback.no{color:#EF9A9A}
+  .chest{font-size:5rem;text-align:center;display:block;animation:bounce 0.6s ease infinite alternate}
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+  .stars{font-size:2.5rem;text-align:center;letter-spacing:0.2rem}
+  .final-msg{font-family:'Fredoka One',cursive;font-size:2rem;color:#FFB800;text-align:center;margin:1rem 0}
+
+  /* PRINT */
+  @media print{
+    .screen{display:none !important}
+    .screen.printing{display:block !important}
+    .no-print{display:none !important}
+    .back-btn,.btn-primary,.generate-btn{display:none}
+    body{background:white}
+    .exercise-box{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+    .print-header{text-align:center;margin-bottom:2rem}
+    .print-header h1{font-family:'Fredoka One',cursive;font-size:2rem;color:#1A237E}
+  }
+  .generate-btn{background:#9C27B0;color:white;border:none;border-radius:12px;padding:0.6rem 1.5rem;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;margin-left:auto;display:block;transition:background 0.15s}
+  .generate-btn:hover{background:#7B1FA2}
+  .badge{display:inline-block;font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:0.5rem;vertical-align:middle}
+  .badge-green{background:#E8F5E9;color:#2E7D32}
+  .badge-orange{background:#FFF3E0;color:#E65100}
+  .ribbon{background:linear-gradient(90deg,#FFB800,#FF7043);color:white;font-family:'Fredoka One',cursive;font-size:0.85rem;padding:0.3rem 1rem;border-radius:0 0 12px 12px;display:inline-block;margin-bottom:1rem}
+  .hint-box{background:#E8EAF6;border-radius:10px;padding:0.6rem 0.9rem;font-size:0.85rem;color:#3949AB;margin-top:0.5rem;font-weight:600}
+  .tabline-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.6rem;margin-top:0.5rem}
+  .tabline-item{background:var(--cream);border:1.5px solid #E0E0E0;border-radius:10px;padding:0.5rem 0.75rem;font-size:0.95rem;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+  .tabline-item .result{color:#9C27B0;font-family:'Fredoka One',cursive;font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <div class="home-header">
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <span class="sun">☀️</span>
+    <div class="home-title">📒 Quaderno<br>Estivo di Mat!</div>
+    <div class="home-sub">Classe 2ª Primaria — Estate 2024</div>
+  </div>
+  <div class="nav-grid">
+    <button class="nav-btn add" onclick="showScreen('addizioni')">
+      <span class="icon">➕</span>
+      <span class="label">Addizioni</span>
+      <span class="sublabel">fino a 1000</span>
+    </button>
+    <button class="nav-btn sub" onclick="showScreen('sottrazioni')">
+      <span class="icon">➖</span>
+      <span class="label">Sottrazioni</span>
+      <span class="sublabel">fino a 1000</span>
+    </button>
+    <button class="nav-btn mol" onclick="showScreen('moltiplicazioni')">
+      <span class="icon">✖️</span>
+      <span class="label">Tabelline</span>
+      <span class="sublabel">da 0 a 10</span>
+    </button>
+    <button class="nav-btn dop" onclick="showScreen('doppio')">
+      <span class="icon">🔁</span>
+      <span class="label">Doppio & Triplo</span>
+      <span class="sublabel">scopri il metodo</span>
+    </button>
+    <button class="nav-btn prb" onclick="showScreen('problemi')">
+      <span class="icon">🧩</span>
+      <span class="label">Problemi</span>
+      <span class="sublabel">generatore infinito</span>
+    </button>
+    <button class="nav-btn esc" onclick="showScreen('escape')">
+      <span class="icon">🗺️</span>
+      <span class="label">Escape Room</span>
+      <span class="sublabel">salva il tesoro!</span>
+    </button>
+  </div>
+  <p style="text-align:center;color:#555;font-size:0.8rem;padding-bottom:1rem;font-weight:600">Tocca una sezione per iniziare! 🚀</p>
+</div>
+
+<!-- ADDIZIONI -->
+<div id="addizioni" class="screen">
+  <div class="scheda-wrap">
+    <div class="scheda-header">
+      <button class="back-btn" onclick="goHome()">◀</button>
+      <span class="scheda-icon">➕</span>
+      <span class="scheda-title">Addizioni</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="setAddLevel(1,this)">Livello 1<br><small>fino a 100</small></button>
+      <button class="tab-btn" onclick="setAddLevel(2,this)">Livello 2<br><small>fino a 500</small></button>
+      <button class="tab-btn" onclick="setAddLevel(3,this)">Livello 3<br><small>fino a 1000</small></button>
+    </div>
+    <div class="section-note">💡 Calcola il risultato e scrivi la risposta nel riquadro!</div>
+    <div id="add-score-text" class="score-text">0 / 6 corretti</div>
+    <div class="score-bar"><div id="add-score-fill" class="score-fill" style="width:0%"></div></div>
+    <button class="generate-btn no-print" onclick="generateAddizioni()">🔄 Nuovi esercizi</button>
+    <div id="add-grid" class="exercises-grid" style="margin-top:1rem"></div>
+    <button class="btn-primary btn-green no-print" style="margin-top:1rem;width:100%" onclick="checkAll('add')">✅ Controlla tutto</button>
+    <button class="btn-primary no-print" style="margin-top:0.5rem;width:100%;background:#607D8B" onclick="printSection('addizioni')">🖨️ Stampa scheda</button>
+  </div>
+</div>
+
+<!-- SOTTRAZIONI -->
+<div id="sottrazioni" class="screen">
+  <div class="scheda-wrap">
+    <div class="scheda-header">
+      <button class="back-btn" onclick="goHome()">◀</button>
+      <span class="scheda-icon">➖</span>
+      <span class="scheda-title">Sottrazioni</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="setSubLevel(1,this)">Livello 1<br><small>fino a 100</small></button>
+      <button class="tab-btn" onclick="setSubLevel(2,this)">Livello 2<br><small>fino a 500</small></button>
+      <button class="tab-btn" onclick="setSubLevel(3,this)">Livello 3<br><small>fino a 1000</small></button>
+    </div>
+    <div class="section-note">💡 Attenzione: il risultato non può essere negativo!</div>
+    <div id="sub-score-text" class="score-text">0 / 6 corretti</div>
+    <div class="score-bar"><div id="sub-score-fill" class="score-fill" style="width:0%"></div></div>
+    <button class="generate-btn no-print" onclick="generateSottrazioni()">🔄 Nuovi esercizi</button>
+    <div id="sub-grid" class="exercises-grid" style="margin-top:1rem"></div>
+    <button class="btn-primary btn-green no-print" style="margin-top:1rem;width:100%" onclick="checkAll('sub')">✅ Controlla tutto</button>
+    <button class="btn-primary no-print" style="margin-top:0.5rem;width:100%;background:#607D8B" onclick="printSection('sottrazioni')">🖨️ Stampa scheda</button>
+  </div>
+</div>
+
+<!-- MOLTIPLICAZIONI -->
+<div id="moltiplicazioni" class="screen">
+  <div class="scheda-wrap">
+    <div class="scheda-header">
+      <button class="back-btn" onclick="goHome()">◀</button>
+      <span class="scheda-icon">✖️</span>
+      <span class="scheda-title">Tabelline</span>
+    </div>
+    <div class="tab-bar" id="tab-mol"></div>
+    <div class="section-note" id="mol-hint"></div>
+    <div id="mol-tabline" class="tabline-grid" style="display:none"></div>
+    <div id="mol-score-text" class="score-text" style="margin-top:0.5rem">0 / 8 corretti</div>
+    <div class="score-bar"><div id="mol-score-fill" class="score-fill" style="width:0%"></div></div>
+    <button class="generate-btn no-print" onclick="generateMol()">🔄 Mescola</button>
+    <div id="mol-grid" class="exercises-grid" style="margin-top:1rem"></div>
+    <button class="btn-primary btn-orange no-print" style="margin-top:1rem;width:100%" onclick="checkAll('mol')">✅ Controlla tutto</button>
+    <button class="btn-primary no-print" style="margin-top:0.5rem;width:100%;background:#607D8B" onclick="printSection('moltiplicazioni')">🖨️ Stampa scheda</button>
+  </div>
+</div>
+
+<!-- DOPPIO & TRIPLO -->
+<div id="doppio" class="screen">
+  <div class="scheda-wrap">
+    <div class="scheda-header">
+      <button class="back-btn" onclick="goHome()">◀</button>
+      <span class="scheda-icon">🔁</span>
+      <span class="scheda-title">Doppio & Triplo</span>
+    </div>
+    <div class="exercise-box" style="background:#F3E5F5;border:2px solid #CE93D8">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.15rem;color:#6A1B9A;margin-bottom:0.75rem">📖 Ricorda!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        <div style="background:white;border-radius:10px;padding:0.75rem;text-align:center">
+          <div style="font-size:1.5rem">×2</div>
+          <div style="font-family:'Fredoka One',cursive;color:#7B1FA2;font-size:1.1rem">DOPPIO</div>
+          <div style="font-size:0.8rem;color:#555;margin-top:0.3rem">Il numero<br>sommato a sé stesso</div>
+          <div style="font-family:'Fredoka One',cursive;color:#9C27B0;margin-top:0.3rem">4 + 4 = 8</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:0.75rem;text-align:center">
+          <div style="font-size:1.5rem">×3</div>
+          <div style="font-family:'Fredoka One',cursive;color:#7B1FA2;font-size:1.1rem">TRIPLO</div>
+          <div style="font-size:0.8rem;color:#555;margin-top:0.3rem">Il numero<br>per 3 volte</div>
+          <div style="font-family:'Fredoka One',cursive;color:#9C27B0;margin-top:0.3rem">4+4+4 = 12</div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="setDopMode('doppio',this)">🔵 Doppio (×2)</button>
+      <button class="tab-btn" onclick="setDopMode('triplo',this)">🔴 Triplo (×3)</button>
+      <button class="tab-btn" onclick="setDopMode('misto',this)">🟡 Misto</button>
+    </div>
+    <div id="dop-score-text" class="score-text">0 / 6 corretti</div>
+    <div class="score-bar"><div id="dop-score-fill" class="score-fill" style="width:0%"></div></div>
+    <button class="generate-btn no-print" onclick="generateDoppio()">🔄 Nuovi esercizi</button>
+    <div id="dop-grid" class="exercises-grid" style="margin-top:1rem"></div>
+    <button class="btn-primary no-print" style="margin-top:1rem;width:100%;background:#9C27B0" onclick="checkAll('dop')">✅ Controlla tutto</button>
+    <button class="btn-primary no-print" style="margin-top:0.5rem;width:100%;background:#607D8B" onclick="printSection('doppio')">🖨️ Stampa scheda</button>
+  </div>
+</div>
+
+<!-- PROBLEMI -->
+<div id="problemi" class="screen">
+  <div class="scheda-wrap">
+    <div class="scheda-header">
+      <button class="back-btn" onclick="goHome()">◀</button>
+      <span class="scheda-icon">🧩</span>
+      <span class="scheda-title">Problemi</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="setProbLevel('facile',this)">🟢 Facile</button>
+      <button class="tab-btn" onclick="setProbLevel('medio',this)">🟡 Medio</button>
+      <button class="tab-btn" onclick="setProbLevel('difficile',this)">🔴 Difficile</button>
+    </div>
+    <div id="prob-container"></div>
+    <div class="no-print" style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap">
+      <button class="btn-primary" style="flex:1" onclick="generateProblema()">🔄 Nuovo problema</button>
+      <button class="btn-primary" style="flex:1;background:#607D8B" onclick="printSection('problemi')">🖨️ Stampa</button>
+    </div>
+  </div>
+</div>
+
+<!-- ESCAPE ROOM -->
+<div id="escape" class="screen">
+  <div class="esc-wrap">
+    <button class="esc-back" onclick="goHome()">◀ Torna alla mappa</button>
+    <div style="text-align:center;margin-bottom:1rem">
+      <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:#FFB800">🗺️ Escape Room</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:0.9rem">Salva il Tesoro della Foresta Matematica!</div>
+    </div>
+    <div class="progress-dots" id="esc-dots"></div>
+    <div id="esc-content"></div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let state = {
+  addLevel: 1, subLevel: 1,
+  molTable: 2,
+  dopMode: 'doppio',
+  probLevel: 'facile',
+  escStep: 0, escWrong: 0,
+  scores: {add:0,sub:0,mol:0,dop:0}
+};
+
+// ===== UTILS =====
+function rnd(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='addizioni')generateAddizioni();
+  if(id==='sottrazioni')generateSottrazioni();
+  if(id==='moltiplicazioni')initMol();
+  if(id==='doppio')generateDoppio();
+  if(id==='problemi')generateProblema();
+  if(id==='escape')initEscape();
+  window.scrollTo(0,0);
+}
+function goHome(){showScreen('home')}
+
+// ===== ADDIZIONI =====
+function setAddLevel(l,btn){
+  state.addLevel=l;
+  document.querySelectorAll('#addizioni .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  generateAddizioni();
+}
+function generateAddizioni(){
+  state.scores.add=0;updateScore('add',6);
+  const max=[0,100,500,1000][state.addLevel];
+  const grid=document.getElementById('add-grid');grid.innerHTML='';
+  for(let i=0;i<6;i++){
+    let a=rnd(1,max-1),b=rnd(1,max-a);
+    grid.appendChild(makeExBox('add',i,`${a} + ${b} =`,a+b,'add'));
+  }
+}
+function makeExBox(prefix,i,question,answer,scoreKey){
+  const div=document.createElement('div');
+  div.className='exercise-box';div.style.textAlign='center';
+  div.innerHTML=`<div class="ex-label">Esercizio ${i+1}</div>
+    <div class="ex-number">${question}</div>
+    <input class="ex-input" type="number" placeholder="?" data-answer="${answer}" data-score="${scoreKey}" data-idx="${i}" id="${prefix}-in-${i}">
+    <div class="feedback" id="${prefix}-fb-${i}"></div>`;
+  const inp=div.querySelector('input');
+  inp.addEventListener('keyup',e=>{if(e.key==='Enter')checkSingle(inp)});
+  inp.addEventListener('change',()=>checkSingle(inp));
+  return div;
+}
+function checkSingle(inp){
+  const ans=parseInt(inp.dataset.answer);
+  const val=parseInt(inp.value);
+  const fbId=inp.id.replace('-in-','-fb-');
+  const fb=document.getElementById(fbId);
+  if(isNaN(val))return;
+  if(val===ans){
+    inp.className='ex-input correct';
+    fb.className='feedback ok';fb.textContent='✅ Bravo/a!';
+  } else {
+    inp.className='ex-input wrong';
+    fb.className='feedback no';fb.textContent='❌ Riprova!';
+    setTimeout(()=>{inp.className='ex-input';},600);
+  }
+}
+function checkAll(prefix){
+  const inputs=document.querySelectorAll(`#${prefix === 'add' ? 'addizioni' : prefix === 'sub' ? 'sottrazioni' : prefix === 'mol' ? 'moltiplicazioni' : prefix === 'dop' ? 'doppio' : 'problemi'} input[data-answer]`);
+  let correct=0;
+  inputs.forEach(inp=>{
+    const ans=parseInt(inp.dataset.answer);
+    const val=parseInt(inp.value);
+    const fbId=inp.id.replace('-in-','-fb-');
+    const fb=document.getElementById(fbId);
+    if(!isNaN(val)&&val===ans){
+      inp.className='ex-input correct';correct++;
+      if(fb){fb.className='feedback ok';fb.textContent='✅';}
+    } else {
+      inp.className='ex-input wrong';
+      if(fb){fb.className='feedback no';fb.textContent=`❌ Risposta: ${ans}`;}
+    }
+  });
+  const total=inputs.length;
+  updateScore(prefix,total,correct);
+}
+function updateScore(prefix,total,correct=0){
+  const t=document.getElementById(`${prefix}-score-text`);
+  const f=document.getElementById(`${prefix}-score-fill`);
+  if(t)t.textContent=`${correct} / ${total} corretti`;
+  if(f)f.style.width=`${total>0?(correct/total*100):0}%`;
+}
+
+// ===== SOTTRAZIONI =====
+function setSubLevel(l,btn){
+  state.subLevel=l;
+  document.querySelectorAll('#sottrazioni .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  generateSottrazioni();
+}
+function generateSottrazioni(){
+  state.scores.sub=0;updateScore('sub',6);
+  const max=[0,100,500,1000][state.subLevel];
+  const grid=document.getElementById('sub-grid');grid.innerHTML='';
+  for(let i=0;i<6;i++){
+    let a=rnd(2,max),b=rnd(1,a);
+    grid.appendChild(makeExBox('sub',i,`${a} − ${b} =`,a-b,'sub'));
+  }
+}
+
+// ===== MOLTIPLICAZIONI =====
+function initMol(){
+  const bar=document.getElementById('tab-mol');bar.innerHTML='';
+  for(let t=0;t<=10;t++){
+    const btn=document.createElement('button');
+    btn.className='tab-btn'+(t===state.molTable?' active':'');
+    btn.textContent=`× ${t}`;
+    btn.onclick=(()=>{const tt=t;return function(){setMolTable(tt,this)}})();
+    bar.appendChild(btn);
+  }
+  showTabline();generateMol();
+}
+function setMolTable(t,btn){
+  state.molTable=t;
+  document.querySelectorAll('#tab-mol .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  showTabline();generateMol();
+}
+function showTabline(){
+  const t=state.molTable;
+  const hint=document.getElementById('mol-hint');
+  hint.textContent=`💡 Stai ripassando la tabellina del ${t}`;
+  const div=document.getElementById('mol-tabline');
+  div.style.display='grid';div.innerHTML='';
+  for(let i=0;i<=10;i++){
+    const item=document.createElement('div');
+    item.className='tabline-item';
+    item.innerHTML=`<span>${t} × ${i}</span><span class="result">${t*i}</span>`;
+    div.appendChild(item);
+  }
+}
+function generateMol(){
+  state.scores.mol=0;updateScore('mol',8);
+  const t=state.molTable;
+  const grid=document.getElementById('mol-grid');grid.innerHTML='';
+  const nums=shuffle([...Array(11).keys()]).slice(0,8);
+  nums.forEach((n,i)=>{
+    const r=Math.random()<0.5;
+    const q=r?`${t} × ${n} =`:`${n} × ${t} =`;
+    grid.appendChild(makeExBox('mol',i,q,t*n,'mol'));
+  });
+}
+
+// ===== DOPPIO & TRIPLO =====
+function setDopMode(mode,btn){
+  state.dopMode=mode;
+  document.querySelectorAll('#doppio .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  generateDoppio();
+}
+function generateDoppio(){
+  state.scores.dop=0;updateScore('dop',6);
+  const grid=document.getElementById('dop-grid');grid.innerHTML='';
+  for(let i=0;i<6;i++){
+    let mode=state.dopMode;
+    if(mode==='misto')mode=Math.random()<0.5?'doppio':'triplo';
+    const n=rnd(1,50);
+    const label=mode==='doppio'?'doppio':'triplo';
+    const mult=mode==='doppio'?2:3;
+    const q=`${label === 'doppio'?'🔵':'🔴'} ${label.charAt(0).toUpperCase()+label.slice(1)} di ${n} =`;
+    grid.appendChild(makeExBox('dop',i,q,n*mult,'dop'));
+  }
+}
+
+// ===== PROBLEMI =====
+const PROBLEMS={
+  facile:[
+    ()=>{const a=rnd(5,30),b=rnd(3,20);return{text:`Luca ha ${a} figurine. La sorella gliene regala ${b}. Quante figurine ha ora Luca?`,answer:a+b,op:'+'}} ,
+    ()=>{const a=rnd(15,50),b=rnd(3,14);return{text:`In un cestino ci sono ${a} mele. Ne mangiamo ${b}. Quante mele rimangono?`,answer:a-b,op:'-'}},
+    ()=>{const n=rnd(2,9),p=rnd(2,8);return{text:`Ogni scatola contiene ${p} matite. Abbiamo ${n} scatole. Quante matite in tutto?`,answer:n*p,op:'×'}},
+    ()=>{const a=rnd(10,40);return{text:`Emma ha ${a} caramelle. Il doppio quante sono?`,answer:a*2,op:'×2'}},
+    ()=>{const a=rnd(5,20);return{text:`Un mazzo ha ${a} fiori. Il triplo quante sono?`,answer:a*3,op:'×3'}},
+    ()=>{const a=rnd(20,80),b=rnd(5,19);return{text:`Marco ha ${a} punti in un gioco. Ne guadagna altri ${b}. Quanti punti ha adesso?`,answer:a+b,op:'+'}},
+  ],
+  medio:[
+    ()=>{const a=rnd(50,200),b=rnd(20,80),c=rnd(5,30);return{text:`In biblioteca ci sono ${a} libri di avventura, ${b} di fantascienza e ${c} di poesia. Quanti libri ci sono in tutto?`,answer:a+b+c,op:'+'}},
+    ()=>{const t=rnd(100,300),v=rnd(30,80);return{text:`Un autobus parte con ${t} passeggeri. Alla prima fermata ne scendono ${v}. Alla seconda ne salgono ${Math.round(v/2)}. Quanti passeggeri ci sono ora?`,answer:t-v+Math.round(v/2),op:'misto'}},
+    ()=>{const n=rnd(3,8),p=rnd(10,25);return{text:`${n} amici decidono di comprare una torta che costa ${n*p} euro. Se la dividono in parti uguali, quanto paga ciascuno?`,answer:p,op:'÷',hint:`${n*p} ÷ ${n}`}},
+    ()=>{const a=rnd(30,90);return{text:`Una scuola ha ${a} bambini. Il doppio quanti sarebbero? E il triplo?`,answer:a*2,answer2:a*3,op:'doppio&triplo'}},
+    ()=>{const n=rnd(5,9),p=rnd(8,15);return{text:`Ogni giorno mangio ${p} biscotti. Quanti ne mangio in ${n} giorni?`,answer:n*p,op:'×'}},
+  ],
+  difficile:[
+    ()=>{const a=rnd(200,500),b=rnd(100,a-50);return{text:`Una fabbrica produce ${a} biscotti al mattino e ${b} al pomeriggio. Ne vende ${Math.round((a+b)*0.6)}. Quanti biscotti rimangono invenduti?`,answer:a+b-Math.round((a+b)*0.6),op:'misto'}},
+    ()=>{const n=rnd(4,7),p=rnd(15,30);return{text:`Un gruppo di ${n} famiglie deve raccogliere ${n*p} kg di mele. Se ogni famiglia raccoglie la stessa quantità, quanti kg raccoglie ciascuna?`,answer:p,op:'divisione',hint:`${n*p} ÷ ${n}`}},
+    ()=>{const a=rnd(100,300),b=rnd(50,100),c=rnd(20,b-10);return{text:`In un negozio ci sono ${a} penne. Ne arrivano altre ${b}. Poi ne vengono vendute ${c}. Quante penne ci sono alla fine?`,answer:a+b-c,op:'misto'}},
+    ()=>{const n=rnd(3,8);return{text:`Un numero moltiplicato per ${n} fa ${n*rnd(10,20)}. Quale numero è?`,answer:rnd(10,20),op:`÷${n}`,hint:`Usa la divisione!`}},
+  ]
+};
+
+function setProbLevel(l,btn){
+  state.probLevel=l;
+  document.querySelectorAll('#problemi .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  generateProblema();
+}
+function generateProblema(){
+  const arr=PROBLEMS[state.probLevel];
+  const gen=arr[rnd(0,arr.length-1)];
+  const prob=gen();
+  const cont=document.getElementById('prob-container');
+  let stepsHtml=`
+    <div class="problem-steps">
+      <div class="step-label">📝 Operazione:</div>
+      <input class="ex-input" type="text" placeholder="Scrivi l'operazione (es: 15 + 8 = ?)" id="prob-op">
+      <div class="step-label" style="margin-top:0.5rem">🎯 Risposta:</div>
+      <input class="ex-input" type="number" placeholder="?" id="prob-ans" data-answer="${prob.answer}">
+      ${prob.hint?`<div class="hint-box">💡 Suggerimento: ${prob.hint}</div>`:''}
+      ${prob.answer2?`<div class="step-label" style="margin-top:0.5rem">🎯 Seconda risposta:</div><input class="ex-input" type="number" placeholder="?" id="prob-ans2" data-answer="${prob.answer2}">`:''}
+      <div id="prob-fb" class="feedback" style="margin-top:0.5rem"></div>
+      <button class="btn-primary btn-green no-print" style="margin-top:0.75rem;width:100%" onclick="checkProblema(${prob.answer}${prob.answer2?','+prob.answer2:''})">✅ Controlla</button>
+    </div>`;
+  cont.innerHTML=`
+    <div class="problem-card">
+      <div class="problem-text">🧩 ${prob.text}</div>
+      ${stepsHtml}
+    </div>`;
+}
+function checkProblema(ans,ans2){
+  const inp=document.getElementById('prob-ans');
+  const fb=document.getElementById('prob-fb');
+  const val=parseInt(inp.value);
+  let ok=val===ans;
+  if(ans2){
+    const inp2=document.getElementById('prob-ans2');
+    ok=ok&&parseInt(inp2.value)===ans2;
+  }
+  if(ok){fb.className='feedback ok';fb.textContent='✅ Perfetto! Problema risolto!';}
+  else{fb.className='feedback no';fb.textContent=`❌ Ricontrolla i calcoli! La risposta era ${ans}${ans2?' e '+ans2:''}` ;}
+}
+
+// ===== ESCAPE ROOM =====
+const ESC_STEPS=[
+  {
+    icon:'🌲',loc:'La Foresta Incantata',
+    story:'Sei entrato nella foresta. Il guardiano degli alberi ti blocca: "Per passare devi risolvere il mio indovinello!"',
+    type:'mc',
+    gen:()=>{const a=rnd(50,200),b=rnd(20,100);return{q:`${a} + ${b} = ?`,ans:a+b,choices:shuffle([a+b,a+b+10,a+b-5,a+b+20])}},
+    badge:'🔑 Chiave 1'
+  },
+  {
+    icon:'🏰',loc:'Il Castello del Drago',
+    story:'Il drago non fa passare nessuno senza aver superato la sua prova di sottrazione!',
+    type:'mc',
+    gen:()=>{const a=rnd(100,500),b=rnd(20,a-10);return{q:`${a} − ${b} = ?`,ans:a-b,choices:shuffle([a-b,a-b+10,a-b-5,a+b])}},
+    badge:'🔑 Chiave 2'
+  },
+  {
+    icon:'🌊',loc:'Il Ponte sul Fiume',
+    story:'Per attraversare il ponte devi aiutare il troll: vuole sapere il risultato di una moltiplicazione!',
+    type:'input',
+    gen:()=>{const t=rnd(2,9),n=rnd(2,10);return{q:`${t} × ${n} = ?`,ans:t*n}},
+    badge:'🔑 Chiave 3'
+  },
+  {
+    icon:'💎',loc:'La Stanza del Tesoro',
+    story:'Sei quasi arrivato! L\'ultima serratura ha due lucchetti: il doppio e il triplo di un numero!',
+    type:'double',
+    gen:()=>{const n=rnd(10,30);return{q:`Doppio di ${n} = ?  e  Triplo di ${n} = ?`,ans:n*2,ans2:n*3}},
+    badge:'🏆 Tesoro!'
+  }
+];
+let escData=[];
+let escAnswered=false;
+
+function initEscape(){
+  state.escStep=0;state.escWrong=0;escData=[];
+  ESC_STEPS.forEach(s=>{escData.push(s.gen())});
+  renderEscDots();renderEscStep();
+}
+function renderEscDots(){
+  const d=document.getElementById('esc-dots');d.innerHTML='';
+  ESC_STEPS.forEach((s,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot'+(i<state.escStep?' done':i===state.escStep?' current':'');
+    dot.title=s.loc;d.appendChild(dot);
+  });
+}
+function renderEscStep(){
+  escAnswered=false;
+  const cont=document.getElementById('esc-content');
+  if(state.escStep>=ESC_STEPS.length){
+    cont.innerHTML=`<div class="esc-card" style="text-align:center">
+      <span class="chest">🎁</span>
+      <div class="final-msg">Hai trovato il Tesoro!</div>
+      <div class="stars">⭐⭐⭐</div>
+      <div style="color:rgba(255,255,255,0.8);margin:1rem 0;font-size:1rem">Complimenti! Sei un vero matematico/a!<br>Hai sbloccato tutte e 4 le serrature!</div>
+      <button class="esc-btn" onclick="initEscape()">🔄 Ricomincia l'avventura</button>
+    </div>`;return;
+  }
+  const step=ESC_STEPS[state.escStep];
+  const data=escData[state.escStep];
+  let qHtml='';
+  if(step.type==='mc'){
+    qHtml=`<div class="esc-choices" id="esc-choices">${data.choices.map((c,i)=>`<button class="esc-choice" onclick="checkEscMc(${c},${data.ans},this)">${c}</button>`).join('')}</div>`;
+  } else if(step.type==='input'){
+    qHtml=`<input class="esc-input" type="number" placeholder="?" id="esc-inp"><button class="esc-btn" onclick="checkEscInput(${data.ans})">Conferma</button>`;
+  } else if(step.type==='double'){
+    qHtml=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+      <div><div style="color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:0.3rem">Doppio</div><input class="esc-input" type="number" placeholder="?" id="esc-d1"></div>
+      <div><div style="color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:0.3rem">Triplo</div><input class="esc-input" type="number" placeholder="?" id="esc-d2"></div>
+    </div><button class="esc-btn" onclick="checkEscDouble(${data.ans},${data.ans2})">Apri il Tesoro!</button>`;
+  }
+  cont.innerHTML=`<div class="esc-card">
+    <div class="esc-title">${step.icon} ${step.loc}</div>
+    <div class="esc-story">${step.story}</div>
+    <div class="esc-question">${data.q}</div>
+    ${qHtml}
+    <div class="esc-feedback" id="esc-fb"></div>
+  </div>`;
+}
+function checkEscMc(val,ans,btn){
+  if(escAnswered)return;escAnswered=true;
+  const fb=document.getElementById('esc-fb');
+  document.querySelectorAll('.esc-choice').forEach(b=>b.style.pointerEvents='none');
+  if(val===ans){
+    btn.className='esc-choice correct';
+    fb.className='esc-feedback ok';fb.textContent='✅ Giusto! Continua!';
+    setTimeout(()=>{state.escStep++;renderEscDots();renderEscStep();},1200);
+  } else {
+    btn.className='esc-choice wrong';
+    fb.className='esc-feedback no';
+    state.escWrong++;
+    fb.textContent=`❌ Sbagliato! La risposta era ${ans}`;
+    setTimeout(()=>{escAnswered=false;document.querySelectorAll('.esc-choice').forEach(b=>{b.style.pointerEvents='';b.className='esc-choice';});fb.textContent='';},1500);
+  }
+}
+function checkEscInput(ans){
+  const inp=document.getElementById('esc-inp');
+  const val=parseInt(inp.value);
+  const fb=document.getElementById('esc-fb');
+  if(isNaN(val)){fb.className='esc-feedback no';fb.textContent='Scrivi un numero!';return;}
+  if(val===ans){
+    fb.className='esc-feedback ok';fb.textContent='✅ Corretto!';
+    setTimeout(()=>{state.escStep++;renderEscDots();renderEscStep();},1200);
+  } else {
+    fb.className='esc-feedback no';fb.textContent=`❌ Riprova!`;
+    inp.value='';inp.focus();
+  }
+}
+function checkEscDouble(ans1,ans2){
+  const v1=parseInt(document.getElementById('esc-d1').value);
+  const v2=parseInt(document.getElementById('esc-d2').value);
+  const fb=document.getElementById('esc-fb');
+  if(v1===ans1&&v2===ans2){
+    fb.className='esc-feedback ok';fb.textContent='🎉 Tutti e due giusti! Il tesoro è tuo!';
+    setTimeout(()=>{state.escStep++;renderEscDots();renderEscStep();},1500);
+  } else {
+    fb.className='esc-feedback no';
+    let msg='❌ ';
+    if(v1!==ans1)msg+=`Doppio sbagliato (era ${ans1}) `;
+    if(v2!==ans2)msg+=`Triplo sbagliato (era ${ans2})`;
+    fb.textContent=msg;
+  }
+}
+
+// ===== PRINT =====
+function printSection(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('printing'));
+  document.getElementById(id).classList.add('printing');
+  window.print();
+  document.getElementById(id).classList.remove('printing');
+}
+
+// init
+generateAddizioni();
+generateSottrazioni();
+</script>
+</body>
+</html>
